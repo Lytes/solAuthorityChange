@@ -1,4 +1,5 @@
 import { FC, JSX, useState } from "react";
+import { Analytics } from "@vercel/analytics/react";
 import {
   useWallet,
   // useAnchorWallet,
@@ -35,29 +36,32 @@ const App: FC = () => {
   const wallets = [new PhantomWalletAdapter(), new SolflareWalletAdapter()];
 
   return (
-    <ConnectionProvider endpoint={endpoint}>
-      {/* Wallet Provider for compromised wallet */}
-      <WalletProvider wallets={wallets} autoConnect>
-        <WalletModalProvider>
-          <CompromisedWallet>
-            {(compromisedWallet: WalletContextState) => (
-              <WalletProvider wallets={wallets} autoConnect>
-                <WalletModalProvider>
-                  <SafeWallet>
-                    {(safeWallet: WalletContextState) => (
-                      <TransactionExecutor
-                        compromisedWallet={compromisedWallet}
-                        safeWallet={safeWallet}
-                      />
-                    )}
-                  </SafeWallet>
-                </WalletModalProvider>
-              </WalletProvider>
-            )}
-          </CompromisedWallet>
-        </WalletModalProvider>
-      </WalletProvider>
-    </ConnectionProvider>
+    <>
+      <ConnectionProvider endpoint={endpoint}>
+        {/* Wallet Provider for compromised wallet */}
+        <WalletProvider wallets={wallets} autoConnect>
+          <WalletModalProvider>
+            <CompromisedWallet>
+              {(compromisedWallet: WalletContextState) => (
+                <WalletProvider wallets={wallets} autoConnect>
+                  <WalletModalProvider>
+                    <SafeWallet>
+                      {(safeWallet: WalletContextState) => (
+                        <TransactionExecutor
+                          compromisedWallet={compromisedWallet}
+                          safeWallet={safeWallet}
+                        />
+                      )}
+                    </SafeWallet>
+                  </WalletModalProvider>
+                </WalletProvider>
+              )}
+            </CompromisedWallet>
+          </WalletModalProvider>
+        </WalletProvider>
+      </ConnectionProvider>
+      <Analytics />
+    </>
   );
 };
 
